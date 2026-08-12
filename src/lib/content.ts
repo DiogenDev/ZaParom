@@ -4,7 +4,7 @@
 export const SITE_URL = "https://parista.vercel.app";
 
 export const shop = {
-  name: "Париста",
+  name: "ЗаПаром",
   kind: "Вейп-шоп, магазин табака и курительных принадлежностей",
   kindShort: "Вейп-шоп и табак в Краснодаре",
   phone: "+7 988 555-44-44",
