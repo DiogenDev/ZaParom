@@ -1,0 +1,272 @@
+/* Шапка приклеена и стеклянная. До прокрутки она прозрачная и лежит
+   поверх тёмного первого экрана, после набирает фон и бирюзовую грань
+   снизу, чтобы отделиться от контента. */
+/* Пока шапка висит над тёмным первым экраном, её текст светлый в любой
+   теме. Как только она прилипла и набрала фон страницы, цвета
+   переезжают на тему: иначе в светлой теме шапка нечитаема. */
+.bar {
+  --barText: #e2e8f0;
+  --barSoft: #9faab9;
+  --barMute: #79838f;
+  --knob: #e2e8f0;
+  --knobInk: #0b0d10;
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  border-bottom: 1px solid transparent;
+  transition: background var(--t), border-color var(--t), backdrop-filter var(--t);
+}
+
+.bar[data-stuck] {
+  --barText: var(--text);
+  --barSoft: var(--soft);
+  --barMute: var(--mute);
+  --knob: var(--text);
+  --knobInk: var(--bg);
+
+  background: var(--bar-bg);
+  border-bottom-color: var(--accent-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  min-height: 92px;
+}
+
+.brand img {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--accent-line);
+  transition: border-color var(--t), box-shadow var(--t);
+}
+
+.brand:hover img {
+  border-color: var(--accent-live);
+  box-shadow: 0 0 22px -6px var(--accent-glow);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 34px);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--barSoft);
+  transition: color var(--t);
+}
+
+.nav a {
+  position: relative;
+  padding-block: 4px;
+}
+
+/* Подчёркивание раскрывается от левого края, а не проявляется целиком */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t);
+}
+
+.nav a:hover {
+  color: var(--barText);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+}
+
+/* ---- переключатель темы ---- */
+
+.theme {
+  position: relative;
+  width: 78px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  background: var(--glass-2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+
+.theme:hover {
+  border-color: var(--accent-live);
+  box-shadow: 0 0 20px -6px var(--accent-glow);
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--knob);
+  transition: transform var(--t), background var(--t);
+}
+
+.knob[data-dark] {
+  transform: translateX(44px);
+}
+
+.ico {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: var(--barSoft);
+  transition: color var(--t);
+}
+
+/* Значок под кружком красим в фон страницы: он читается на кружке
+   и в тёмной теме, и в светлой. */
+.ico[data-on] {
+  color: var(--knobInk);
+}
+
+/* ---- телефон ---- */
+
+.tel {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--barText);
+  text-align: right;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--t);
+}
+
+.tel small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--barMute);
+  letter-spacing: 0.05em;
+  margin-top: 3px;
+}
+
+.tel:hover {
+  color: var(--accent);
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--accent-line);
+  background: var(--glass-2);
+  color: var(--barText);
+  cursor: pointer;
+  transition: border-color var(--t), color var(--t);
+}
+
+.burger:hover {
+  border-color: var(--accent-live);
+}
+
+/* ---- лист меню ---- */
+
+.sheet {
+  display: none;
+}
+
+@media (max-width: 62rem) {
+  .nav {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+
+  .tel small {
+    display: none;
+  }
+
+  /* Показ привязан к состоянию, а не к ширине: display из медиазапроса
+     перебивает атрибут hidden, и закрытое меню продолжало бы рисоваться
+     поверх страницы. */
+  .sheet[data-open] {
+    position: fixed;
+    inset: 92px 0 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 28px var(--gutter) 40px;
+    background: var(--sheet-bg);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-top: 1px solid var(--accent-line);
+  }
+
+  .sheet[data-open] a {
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 2rem;
+    line-height: 1.5;
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(14px);
+    animation: sheetIn 0.5s var(--ease) forwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  .sheetTel {
+    font-family: var(--font-sans), sans-serif !important;
+    font-size: 1.2rem !important;
+    letter-spacing: 0.04em;
+    color: var(--accent) !important;
+    border-bottom: 0 !important;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 26rem) {
+  .tel {
+    display: none;
+  }
+}
+
+@keyframes sheetIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[data-open] a {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

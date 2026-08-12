@@ -1,0 +1,98 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--band);
+  padding-block: clamp(130px, 15vw, 168px) clamp(56px, 8vw, 92px);
+}
+
+/* Два размытых пятна вместо сплошной заливки: у полосы появляется
+   объём, и дым внизу читается как дым, а не как засветка. */
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 30rem at 78% 8%, rgb(0 229 255 / 7%), transparent 68%),
+    radial-gradient(38rem 26rem at 8% 104%, rgb(24 60 118 / 42%), transparent 70%);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.title {
+  margin-bottom: 28px;
+}
+
+.title span {
+  display: block;
+}
+
+/* Второй строке даём бирюзу: одна акцентная строка держит весь экран,
+   две уже дёшево. */
+.title span:nth-child(2) {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.lead {
+  margin-bottom: 38px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  color: var(--soft);
+}
+
+/* Последний чип возрастной, он же индикатор: бирюза здесь по делу */
+.chips li:last-child {
+  color: var(--accent);
+  border-color: var(--accent-live);
+}
+
+.shot {
+  width: 100%;
+}
+
+@media (max-width: 62rem) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .shot {
+    order: -1;
+    max-height: 42vh;
+  }
+}
+
+@media (max-width: 34rem) {
+  /* .btn это глобальный класс, внутри модуля его надо звать через :global,
+     иначе правило ссылается на несуществующий локальный и молча мимо */
+  .cta :global(.btn) {
+    flex: 1 1 100%;
+  }
+}

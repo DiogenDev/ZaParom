@@ -1,0 +1,92 @@
+.foot {
+  background: var(--band);
+  border-top: 1px solid var(--accent-line);
+  padding-bottom: 44px;
+}
+
+/* Предупреждение обязательно и стоит первым. Бирюзовая грань снизу
+   отделяет его от подвала, заливать полосу цветом не нужно. */
+.warning {
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  border-bottom: 1px solid var(--accent-line);
+  background: rgb(226 232 240 / 3%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  padding-top: 52px;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  border: 1px solid var(--accent-line);
+}
+
+.brand p {
+  margin-top: 18px;
+  color: var(--mute);
+  font-size: 0.86rem;
+}
+
+.col {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+.colTitle {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+.col a:hover {
+  color: var(--accent);
+}
+
+.legal {
+  padding-top: 44px;
+}
+
+.legal hr {
+  margin-bottom: 26px;
+}
+
+.legal p {
+  color: var(--mute);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  max-width: 92ch;
+}
+
+@media (max-width: 62rem) {
+  .inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .warning {
+    letter-spacing: 0.12em;
+  }
+}

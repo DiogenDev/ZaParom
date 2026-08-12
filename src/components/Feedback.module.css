@@ -1,0 +1,210 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--band);
+  border-block: 1px solid var(--accent-line);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(40rem 26rem at 88% 12%, rgb(0 229 255 / 6%), transparent 68%);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: start;
+}
+
+.lead {
+  margin: 18px 0 34px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.half {
+  grid-column: span 1;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+.consent {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mute);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Свой чекбокс: системный на обсидиане выглядит инородно.
+   Галочка бирюзовая, потому что это активное состояние. */
+.consent input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--accent-line);
+  background: var(--glass);
+  cursor: pointer;
+  transition: border-color var(--t), background var(--t);
+}
+
+.consent input:hover {
+  border-color: var(--accent-live);
+}
+
+.consent input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.consent input:checked::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 9px;
+  margin: 2px auto 0;
+  border: solid #06080a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+.submit {
+  grid-column: span 2;
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.done {
+  padding: 30px 32px;
+  border-radius: var(--r-l);
+  max-width: 30rem;
+}
+
+.done h3 {
+  margin-bottom: 10px;
+}
+
+.done p {
+  color: var(--soft);
+  margin-bottom: 22px;
+}
+
+/* ---- карточка со связью ---- */
+
+.card {
+  padding: 28px;
+  border-radius: var(--r-l);
+}
+
+.cardLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+
+.cardPhone {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+  display: block;
+}
+
+.cardPhone:hover {
+  color: var(--accent);
+}
+
+.cardNote {
+  color: var(--mute);
+  font-size: 0.82rem;
+  margin: 4px 0 20px;
+}
+
+.socials {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.socials a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--soft);
+  font-size: 0.94rem;
+  transition: color var(--t);
+}
+
+/* Марка в кружке со стеклянной гранью: тот же материал, что у кнопок,
+   поэтому иконки не выглядят приклеенными */
+.mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--glass);
+  color: var(--accent);
+  transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+}
+
+.socials a:hover {
+  color: var(--text);
+}
+
+.socials a:hover .mark {
+  border-color: var(--accent-live);
+  box-shadow: 0 0 20px -6px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.demo {
+  margin-top: 24px;
+  color: var(--mute);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 62rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .half,
+  .full,
+  .consent,
+  .submit {
+    grid-column: auto;
+  }
+
+  .submit {
+    justify-self: stretch;
+  }
+}

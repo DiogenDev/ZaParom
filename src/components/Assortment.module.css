@@ -1,0 +1,143 @@
+/* Сетка намеренно неровная. Ряды складываются так: кальяны на две колонки
+   плюс табак, вейпы на две колонки плюс угли, три обычные карточки,
+   и микс во всю ширину. Ни один ряд не повторяет предыдущий, и при этом
+   дыр в раскладке не остаётся. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 44px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px;
+  border-radius: var(--r-l);
+}
+
+.wide {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.shelf {
+  width: 44%;
+  flex: none;
+}
+
+.thumb {
+  width: 72px;
+  flex: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.body h3 {
+  margin-bottom: 6px;
+}
+
+.brands {
+  color: var(--mute);
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+}
+
+.lines {
+  color: var(--soft);
+  font-size: 0.92rem;
+  margin-top: 14px;
+}
+
+/* Цена прижата к низу, поэтому карточки разной высоты всё равно
+   выстраиваются по одной линии. */
+.from {
+  margin-top: auto;
+  padding-top: 22px;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.card:hover .from {
+  color: var(--accent);
+}
+
+/* ---- микс недели ---- */
+
+.mix {
+  grid-column: 1 / -1;
+  padding: 30px 34px;
+  border-radius: var(--r-l);
+  background: var(--band);
+  border: 1px solid var(--accent-line);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+
+.mix:hover {
+  border-color: var(--accent-live);
+  box-shadow: 0 24px 60px -30px var(--accent-glow);
+}
+
+.mixTitle {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-style: italic;
+  font-weight: 300;
+  margin-bottom: 14px;
+}
+
+.recipe {
+  color: var(--text);
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
+}
+
+.mixNote {
+  color: var(--mute);
+  font-size: 0.86rem;
+  margin-top: 8px;
+}
+
+.mixPrice {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+@media (max-width: 62rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide {
+    grid-column: auto;
+    flex-direction: column;
+  }
+
+  .shelf {
+    width: 100%;
+  }
+}

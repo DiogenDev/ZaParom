@@ -1,0 +1,65 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.shot {
+  width: 100%;
+}
+
+.copy h2 {
+  margin-bottom: 24px;
+}
+
+.para {
+  color: var(--soft);
+  margin-bottom: 16px;
+  max-width: 54ch;
+}
+
+.list {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+/* Каждый пункт это строка с бирюзовой засечкой слева. Засечка тут
+   работает маркером списка, отдельного значка не нужно. */
+.list li {
+  position: relative;
+  padding: 12px 0 12px 26px;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.94rem;
+  transition: color var(--t), border-color var(--t);
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--t);
+}
+
+.list li:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent-live);
+}
+
+.list li:hover::before {
+  width: 18px;
+}
+
+@media (max-width: 62rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
