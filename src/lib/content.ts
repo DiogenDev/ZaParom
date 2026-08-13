@@ -1,7 +1,7 @@
 /* Единственное место, где живут тексты, цены и контакты.
    Меняете здесь, меняется на всей странице. */
 
-export const SITE_URL = "https://parista.vercel.app";
+export const SITE_URL = "https://za-parom.vercel.app";
 
 export const shop = {
   name: "ЗаПаром",
@@ -19,9 +19,9 @@ export const shop = {
   },
   landmark: "Со стороны больницы, вход с торца. Неона нет, ищите чёрную плашку.",
   socials: [
-    { label: "Telegram", href: "https://t.me/", icon: "tg" as const },
+    { label: "Telegram", href: "https://t.me/DiogenDev", icon: "tg" as const },
     { label: "WhatsApp", href: "https://wa.me/79885554444", icon: "wa" as const },
-    { label: "ВКонтакте", href: "https://vk.com/", icon: "vk" as const },
+    { label: "ВКонтакте", href: "https://vk.com/DiogenDev", icon: "vk" as const },
   ],
   geo: { lat: 45.063569, lon: 39.007845 },
 };

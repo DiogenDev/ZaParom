@@ -9,28 +9,57 @@
   margin-top: 44px;
 }
 
+/* Анатомия у всех карточек одна: сначала фотография во всю ширину,
+   потом текст. Раньше половина карточек носила миниатюру размером
+   с ноготь, и сетка разваливалась именно из-за этого. */
 .card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 26px;
+  padding: 0;
+  overflow: hidden;
   border-radius: var(--r-l);
 }
 
-.wide {
+.card[data-wide] {
   grid-column: span 2;
   flex-direction: row;
   align-items: stretch;
 }
 
-.shelf {
-  width: 44%;
+.media {
+  position: relative;
   flex: none;
+  overflow: hidden;
 }
 
-.thumb {
-  width: 72px;
-  flex: none;
+.card[data-wide] .media {
+  width: 44%;
+}
+
+/* Фотография чуть наезжает при наведении. Движение маленькое: карточка
+   должна оживать, а не прыгать. */
+.card:hover .media img {
+  transform: scale(1.045);
+}
+
+/* Низ снимка уводим в фон карточки, иначе стык фото и текста режет глаз */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  background: linear-gradient(to top, var(--bg) 4%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* У широкой карточки стык не снизу, а справа: фото слева, текст справа */
+.card[data-wide] .media::after {
+  inset: 0 0 0 auto;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, var(--bg) 96%);
+  opacity: 0.35;
 }
 
 .body {
@@ -38,6 +67,12 @@
   flex-direction: column;
   flex: 1;
   min-width: 0;
+  padding: 22px 24px 24px;
+}
+
+.card[data-wide] .body {
+  padding: 30px 32px;
+  justify-content: center;
 }
 
 .body h3 {
@@ -54,20 +89,30 @@
   color: var(--soft);
   font-size: 0.92rem;
   margin-top: 14px;
+  max-width: 42ch;
 }
 
-/* Цена прижата к низу, поэтому карточки разной высоты всё равно
-   выстраиваются по одной линии. */
+/* Цена прижата к низу и отбита линией: карточки разной высоты
+   всё равно заканчиваются одинаково. */
 .from {
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   font-size: 1.02rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--text);
+  transition: border-color var(--t);
+}
+
+.card[data-wide] .from {
+  margin-top: 26px;
 }
 
 .card:hover .from {
+  border-top-color: var(--accent-live);
+}
+
+.card:hover .from span {
   color: var(--accent);
 }
 
@@ -109,8 +154,7 @@
 }
 
 .mixPrice {
-  margin-top: auto;
-  padding-top: 20px;
+  margin-top: 20px;
   font-size: 1.02rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -122,22 +166,41 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .wide {
+  .card[data-wide] {
     grid-column: span 2;
   }
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 44rem) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .wide {
+  /* На телефоне широкая карточка складывается в обычную: фото сверху,
+     текст под ним. Иначе снимок остаётся полоской в треть экрана. */
+  .card[data-wide] {
     grid-column: auto;
     flex-direction: column;
   }
 
-  .shelf {
+  .card[data-wide] .media {
     width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .card[data-wide] .media::after {
+    inset: auto 0 0;
+    width: auto;
+    height: 38%;
+    background: linear-gradient(to top, var(--bg) 4%, transparent);
+    opacity: 0.55;
+  }
+
+  .card[data-wide] .body {
+    padding: 22px 24px 24px;
+  }
+
+  .card[data-wide] .from {
+    margin-top: auto;
   }
 }

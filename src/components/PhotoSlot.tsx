@@ -7,16 +7,19 @@ type Props = {
   src: string;
   alt: string;
   note: string;
-  ratio: string;
+  /* Пропорции держим жёстко, чтобы вёрстка не прыгала, пока грузится файл.
+     Кроме случая fill: там размер задаёт родитель. */
+  ratio?: string;
+  fill?: boolean;
+  /* Стеклянная рамка вокруг. Внутри карточки она лишняя: там уже есть
+     своя грань, и вторая читается как обводка на обводке. */
+  frame?: boolean;
   className?: string;
-  /* В плитке размером с ноготь подпись не помещается: там оставляем
-     только засечку, а объяснение убираем. */
-  compact?: boolean;
 };
 
 /* Пока файла нет, на его месте стеклянная рамка с подписью. Положили
-   картинку, и она встала, вёрстка не сдвинулась: пропорции заданы жёстко. */
-export default function PhotoSlot({ src, alt, note, ratio, className, compact }: Props) {
+   картинку, и она встала, вёрстка не сдвинулась. */
+export default function PhotoSlot({ src, alt, note, ratio, fill, frame = true, className }: Props) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -29,22 +32,20 @@ export default function PhotoSlot({ src, alt, note, ratio, className, compact }:
 
   return (
     <div
-      className={`${s.slot} glass ${className ?? ""}`}
-      style={{ aspectRatio: ratio }}
+      className={`${s.slot} ${frame ? "glass" : ""} ${className ?? ""}`}
+      style={fill ? undefined : { aspectRatio: ratio }}
+      data-fill={fill || undefined}
       data-empty={failed || undefined}
     >
       {!failed && (
         <img ref={ref} className={s.img} src={src} alt={alt} onError={() => setFailed(true)} />
       )}
-      {failed &&
-        (compact ? (
-          <span className={s.mark} aria-hidden="true" />
-        ) : (
-          <span className={s.note}>
-            {note}
-            <small>ставите вы, рамка не поедет</small>
-          </span>
-        ))}
+      {failed && (
+        <span className={s.note}>
+          {note}
+          <small>ставите вы, рамка не поедет</small>
+        </span>
+      )}
     </div>
   );
 }

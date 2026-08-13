@@ -6,10 +6,21 @@
   place-items: center;
 }
 
+.slot[data-fill] {
+  width: 100%;
+  height: 100%;
+}
+
+/* Без рамки пустой слот был бы дырой в карточке, поэтому подложка */
+.slot[data-empty] {
+  background: var(--glass-2);
+}
+
 .img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.8s var(--ease);
 }
 
 .note {
@@ -25,12 +36,4 @@
   margin-top: 6px;
   font-size: 0.76rem;
   opacity: 0.7;
-}
-
-/* Засечка вместо текста в маленькой плитке */
-.mark {
-  width: 18px;
-  height: 1px;
-  background: var(--accent);
-  opacity: 0.5;
 }

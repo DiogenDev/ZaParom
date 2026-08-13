@@ -14,42 +14,33 @@ export default function Assortment() {
       </div>
 
       <div className={s.grid}>
-        {categories.map((cat) =>
-          cat.wide ? (
-            <article key={cat.id} className={`glass glow reveal ${s.card} ${s.wide}`}>
+        {categories.map((cat) => (
+          <article
+            key={cat.id}
+            className={`glass glow reveal ${s.card}`}
+            data-wide={cat.wide || undefined}
+          >
+            <div className={s.media}>
               <PhotoSlot
-                src={cat.photo ?? ""}
+                src={cat.photo ?? `/img/cat/${cat.id}.jpg`}
                 alt={cat.title}
-                note="фото полки"
+                note={cat.title}
                 ratio="4 / 3"
-                className={s.shelf}
+                fill={cat.wide}
+                frame={false}
               />
-              <div className={s.body}>
-                <h3>{cat.title}</h3>
-                <p className={s.brands}>{cat.brands}</p>
-                {cat.lines && <p className={s.lines}>{cat.lines.join(" ")}</p>}
-                <p className={s.from}>{cat.from}</p>
-              </div>
-            </article>
-          ) : (
-            <article key={cat.id} className={`glass glow reveal ${s.card}`}>
-              <PhotoSlot
-                src={`/img/cat/${cat.id}.jpg`}
-                alt={cat.title}
-                note="фото"
-                ratio="1 / 1"
-                className={s.thumb}
-                compact
-              />
-              <div className={s.body}>
-                <h3>{cat.title}</h3>
-                <p className={s.brands}>{cat.brands}</p>
-                {cat.lines && <p className={s.lines}>{cat.lines.join(" ")}</p>}
-                <p className={s.from}>{cat.from}</p>
-              </div>
-            </article>
-          ),
-        )}
+            </div>
+
+            <div className={s.body}>
+              <h3>{cat.title}</h3>
+              <p className={s.brands}>{cat.brands}</p>
+              {cat.lines && <p className={s.lines}>{cat.lines.join(" ")}</p>}
+              <p className={s.from}>
+                <span>{cat.from}</span>
+              </p>
+            </div>
+          </article>
+        ))}
 
         <article className={`reveal ${s.mix} onBand`}>
           <p className="eyebrow">{mix.label}</p>
